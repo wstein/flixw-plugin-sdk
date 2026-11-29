@@ -28,6 +28,7 @@
     {"version": "0.77.0", "sha256": "20007d79f97b696ba388113e2a4235227691d33a00bfa669f2316b37a7b14201", "status": "verified", "family": "flix0761", "fixture": "semantic"},
     {"version": "0.78.0", "sha256": "f6a8297a1fe269751aea6255ddd1549f64e74d80b5c6a99ac2a56201a7330957", "status": "verified", "family": "flix0761", "fixture": "semantic"},
     {"version": "0.79.0", "sha256": "8fad2aa09567a7edabcc43f4101fa6199131df2c22929e001c87659d764f6dcf", "status": "verified", "family": "flix0761", "fixture": "semantic"},
-    {"version": "0.80.0", "sha256": "0e9dec1e93071ada5eaba2e187499f0880b574e7e4ef62937d6f31c661c1fda0", "status": "verified", "family": "flix0800", "fixture": "semantic"}
+    {"version": "0.80.0", "sha256": "0e9dec1e93071ada5eaba2e187499f0880b574e7e4ef62937d6f31c661c1fda0", "status": "verified", "family": "flix0800", "fixture": "semantic"},
+    {"version": "0.81.0", "sha256": "8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74", "status": "verified", "family": "flix0800", "fixture": "semantic"}
   ]
 }

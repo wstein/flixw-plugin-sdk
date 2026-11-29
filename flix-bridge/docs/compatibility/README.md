@@ -36,6 +36,7 @@ pass.
 | 0.78.0 | `Flix0761Adapter` | no | yes | yes | yes | exact parity on 9 active targets via `corpus-0.78.json` (4 projects rewritten), except Prelude 232 lines ([calibration](https://github.com/wstein/flixw-metrics/blob/main/docs/CALIBRATION.md#corpus-variant-for-flix-078-and-later)) | [investigation](flix-0.78.0.md) |
 | 0.79.0 | `Flix0761Adapter` | no | yes | yes | yes | 2026-11-09: 9 targets / 1,349 findings; 8 complete JSON, cross-release baseline and SARIF comparisons; Prelude 232 lines ([snapshot](https://github.com/wstein/flixw-metrics/blob/main/docs/CALIBRATION.md#flix-0790-calibration-snapshot-2026-11-09)) | [investigation](flix-0.79.0.md) |
 | 0.80.0 | `Flix0800Adapter` | yes | yes | yes | not run (SDK package check only) | not run | [investigation](flix-0.80.0.md) |
+| 0.81.0 | `Flix0800Adapter` | not rerun | yes | yes | not run | not run | [investigation](flix-0.81.0.md) |
 
 Declaration positions: from 0.79.0 (not 0.78.0), the compiler starts a documented definition or
 effect at its `def`/`eff` line or annotation instead of its doc comment, and ends a definition at
@@ -99,7 +100,7 @@ definition and effect positions and the findings that depend on them, the span c
 0.76.1 through 0.79.0 only; older families are not compared. The
 "473 checks" in the 0.78.0 and 0.79.0 records come from a manual run with `plugin/lib/flix.jar`
 swapped; that run is not reproduced by the suite and was not repeated for this table. A Flix
-release newer than 0.80.0 is loaded if it links, with one stderr warning that it has no checkpoint
+release newer than 0.81.0 is loaded if it links, with one stderr warning that it has no checkpoint
 (see [COMPILER-SDK.md](https://github.com/wstein/flixw-metrics/blob/main/docs/COMPILER-SDK.md#other-compilers)).
 
 The `pin` field of `versions.json` names the release a consumer keeps as its calibration and test
