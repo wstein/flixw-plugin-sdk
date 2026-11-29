@@ -37,7 +37,9 @@ public record CompilerCapabilities(boolean hasFlixApi, boolean hasEngineApi, Lis
             .map(contract -> AdapterAbi.missing(contract, compiler)).toList();
         List<String> missing = failures.stream().anyMatch(List::isEmpty) ? List.of()
             : failures.stream().min(Comparator.comparingInt(List::size)).orElseGet(List::of);
-        if (!present(compiler, "dev.flix.runtime.Global")) {
+        // Flix 0.81 renamed the standard-library runtime entry point to Host.
+        if (!present(compiler, "dev.flix.runtime.Global")
+                && !present(compiler, "dev.flix.runtime.Host")) {
             ArrayList<String> withRuntime = new ArrayList<>(missing);
             withRuntime.add("class dev.flix.runtime.Global");
             missing = List.copyOf(withRuntime);

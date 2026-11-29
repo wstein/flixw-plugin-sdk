@@ -94,6 +94,8 @@ public final class CompilerCapabilitiesTest {
             require(found.missing().stream().anyMatch(m -> m.contains("FormalParam")),
                 "the gate requires the formal parameter node used for names and FlixDoc width");
 
+            runtimeAlternative(work, "Global");
+            runtimeAlternative(work, "Host");
             nestedClasses(work);
             descriptors(work);
             require(CompilerCapabilities.present(ClassLoader.getPlatformClassLoader(), "java.lang.String")
@@ -277,6 +279,20 @@ public final class CompilerCapabilitiesTest {
             require(missing.contains("ca.uwaterloo.flix.api.Flix.<init>:(I)V"),
                 "a constructor with other parameter types is missing");
         }
+    }
+
+    private static void runtimeAlternative(Path work, String name) throws Exception {
+        Path source = work.resolve("runtime-" + name + "/dev/flix/runtime/" + name + ".java");
+        write(work.resolve("runtime-" + name), "dev/flix/runtime/" + name + ".java",
+            "package dev.flix.runtime; public final class " + name
+                + " { static { if (true) throw new AssertionError(); } }");
+        Path classes = work.resolve("runtime-classes-" + name);
+        Files.createDirectories(classes);
+        compile(classes, null, source);
+        Path jar = work.resolve("runtime-" + name + ".jar");
+        jar(jar, classes);
+        require(inspect(jar).missing().stream().noneMatch(m -> m.startsWith("class dev.flix.runtime.")),
+            "a loadable " + name + " runtime is accepted without initialization");
     }
 
     private static void compile(Path output, Path classPath, Path source) {
